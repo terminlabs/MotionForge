@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b12" />
+    <meta name="description" content="MotionForge — a lightweight 3D character animation studio for your browser." />
+    <title>MotionForge — 3D Animation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="MotionForge home"><span class="brand-mark">M</span><span>motion<span class="brand-light">forge</span></span><span class="version">BETA 1.0</span></a>
+        <div class="topbar-center"><span class="live-dot"></span> LOCAL WORKSPACE <span class="slash">/</span> <span id="project-name">Untitled motion</span></div>
+        <div class="topbar-actions"><button class="button button-quiet" id="reset-btn">Reset scene</button><button class="button button-primary" id="export-btn"><span>↓</span> Export video</button></div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar left-sidebar">
+          <div class="panel-heading"><span>SCENE</span><button class="icon-button" title="Scene options">···</button></div>
+          <div class="scene-card selected"><div class="scene-thumb"><div class="mini-person"><i></i><b></b><em></em></div></div><div><strong>Character</strong><small id="model-label">Default mannequin</small></div><span class="status-dot"></span></div>
+          <label class="section-label" for="model-input">IMPORT CHARACTER</label>
+          <label class="upload-box" for="model-input"><span class="upload-icon">＋</span><strong>Import 3D model</strong><small>GLB / GLTF · up to browser limits</small></label>
+          <input id="model-input" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden />
+          <div class="sidebar-divider"></div>
+          <div class="panel-heading"><span>ANIMATION LIBRARY</span><span class="count-pill">05</span></div>
+          <div class="animation-list" id="animation-list">
+            <button class="animation-item active" data-animation="idle"><span class="animation-icon">◉</span><span><strong>Idle</strong><small>Relaxed standing</small></span><kbd>01</kbd></button>
+            <button class="animation-item" data-animation="walk"><span class="animation-icon">↗</span><span><strong>Walk</strong><small>Natural walk cycle</small></span><kbd>02</kbd></button>
+            <button class="animation-item" data-animation="run"><span class="animation-icon">»</span><span><strong>Run</strong><small>Fast running cycle</small></span><kbd>03</kbd></button>
+            <button class="animation-item" data-animation="jump"><span class="animation-icon">↑</span><span><strong>Jump</strong><small>Jump and land</small></span><kbd>04</kbd></button>
+            <button class="animation-item" data-animation="dance"><span class="animation-icon">✳</span><span><strong>Dance</strong><small>Groove sequence</small></span><kbd>05</kbd></button>
+          </div>
+          <div class="sidebar-bottom"><div class="tip-icon">✦</div><div><strong>Motion tip</strong><p>Import a rigged GLB model to preview its own animation clips.</p></div></div>
+        </aside>
+
+        <section class="editor">
+          <div class="viewport-toolbar"><div class="viewport-title"><span class="tiny-square"></span> VIEWPORT <span class="muted">·</span> PERSPECTIVE</div><div class="view-actions"><button class="tool-button active" id="grid-btn" title="Toggle grid">▦ <span>Grid</span></button><button class="tool-button" id="orbit-btn" title="Reset camera">◎ <span>Focus</span></button><span class="toolbar-divider"></span><span class="resolution">1280 × 720</span></div></div>
+          <div class="viewport-wrap" id="viewport-wrap"><div id="viewport"></div><div class="viewport-hud"><span class="hud-chip"><i></i> REALTIME PREVIEW</span><span class="hud-chip">PERSPECTIVE  ·  60 FPS TARGET</span></div><div class="axis-widget"><span class="axis-y">Y</span><span class="axis-x">X</span><span class="axis-z">Z</span><div></div></div><div class="loading-overlay" id="loading-overlay">Preparing viewport…</div></div>
+          <section class="timeline-panel">
+            <div class="timeline-top"><div class="timeline-name"><span class="timeline-symbol">▤</span><strong>Timeline</strong><span class="muted">/</span><span id="timeline-animation">Idle</span></div><div class="timeline-tools"><span class="timecode" id="timecode">00:00:00</span><span class="toolbar-divider"></span><button class="icon-button" id="zoom-out" title="Zoom out">−</button><span class="zoom-label" id="zoom-label">100%</span><button class="icon-button" id="zoom-in" title="Zoom in">＋</button></div></div>
+            <div class="timeline-ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span><span>00:10</span></div>
+            <div class="track-area"><div class="track-label"><span class="track-dot"></span> Character</div><div class="track-lane"><div class="clip-block" id="clip-block"><span id="clip-label">Idle · Loop</span><span class="clip-end">◆</span></div><div class="playhead" id="playhead"><span></span></div></div></div>
+            <div class="transport"><div class="transport-left"><button class="transport-button" id="start-btn" title="Go to start">|◀</button><button class="play-button" id="play-btn" title="Play or pause">▶</button><button class="transport-button" id="end-btn" title="Go to end">▶|</button><span class="transport-divider"></span><label class="speed-label">SPEED <select id="speed-select"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><div class="transport-right"><span class="loop-icon">↻</span><span>LOOP ENABLED</span></div></div>
+          </section>
+        </section>
+
+        <aside class="sidebar right-sidebar">
+          <div class="panel-heading"><span>PROPERTIES</span><span class="properties-icon">☷</span></div>
+          <div class="property-section"><div class="property-title">ANIMATION SETTINGS</div><div class="property-row"><label for="duration">Duration</label><div class="value-control"><input id="duration" type="number" min="2" max="20" value="8" /><span>sec</span></div></div><div class="property-row"><label for="intensity">Motion intensity</label><strong class="value-readout" id="intensity-value">100%</strong></div><input class="range-input" id="intensity" type="range" min="0" max="150" value="100" /></div>
+          <div class="property-section"><div class="property-title">CHARACTER TRANSFORM</div><div class="property-row"><label>Position</label><span class="axis-values">X <b>0.0</b> Y <b>0.0</b> Z <b>0.0</b></span></div><div class="property-row"><label for="scale">Scale</label><div class="value-control"><input id="scale" type="number" min="0.5" max="2" step="0.1" value="1" /><span>×</span></div></div></div>
+          <div class="property-section"><div class="property-title">RENDER SETTINGS</div><div class="property-row"><label for="background-select">Background</label><select class="select-control" id="background-select"><option value="studio">Studio</option><option value="midnight">Midnight</option><option value="light">Light</option></select></div><div class="property-row"><label for="quality-select">Preview quality</label><select class="select-control" id="quality-select"><option value="high">High</option><option value="medium">Medium</option><option value="low">Performance</option></select></div></div>
+          <div class="export-note"><span>✧</span><div><strong>Ready to export?</strong><p>Capture your animation as a WebM video directly from the viewport.</p></div></div>
+          <div class="right-footer"><span class="live-dot"></span> ALL CHANGES SAVED LOCALLY</div>
+        </aside>
+      </main>
+      <footer class="statusbar"><span><i class="status-green"></i> ENGINE READY</span><span>THREE.JS <b>0.170</b></span><span class="status-center">MOTIONFORGE COMMUNITY EDITION</span><span id="fps-label">RENDERING</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

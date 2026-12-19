@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/terminlabs-test/',
+  base: '/MotionForge/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
